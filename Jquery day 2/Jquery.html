@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        <div>
+            <label>Item Name:</label>
+            <input type="text" name="Item" id="item">
+        </div>
+
+        <div>
+            <label>raw_materials(kg):</label>
+            <input type="text" name="raw_materials" id="raw_material">
+        </div>
+
+        <div>
+            <label>Weight of the Unit(g):</label>
+                <input type="text" name="Unit_Weight" id="Unit_Weight">
+        </div>
+
+        <div>
+            <label>Unites Manufactured:</label>
+            <input type="text" name="Units_Counts" id="Units_Counts">
+        </div>
+
+        <div>
+            <button type="button" id="btn-cal">FIND WASTAGE</button>
+            <button type="reset">CLEAR</button>
+        </div>
+
+        
+    </form>
+
+    <div id="result">
+           <h3 id="answer" style="color: red;"></h3>
+           <button type="button" id="btn-add">
+
+            ADD ANOTHER
+            </button>
+    </div>
+
+    <script src="./Jquery/Library/Jquery.js"></script>
+
+    <script>
+        $(function(){
+              //Hide add another button when page is loaded
+              $('#btn-add').hide();
+
+              $('#btn-cal').on('click',function(){
+                //Read Inputs 
+                let item=$('#item').val();
+                let raw_materials=$('#raw_material').val()*1;
+                let Unit_Weight=$('#Unit_Weight').val()*1;
+                let units=$('#Units_Counts').val()*1;
+  
+                //Calculations
+                let total_production=Unit_Weight*units;
+                let wastage=(raw_materials*1000-total_production)/1000;  
+                
+                //Displaying the Outputs
+                let output=`Item Name: ${item}<br>
+                            Raw Material Weight : ${raw_materials}kg <br>
+                            Production Weight : ${total_production/1000}kg <br>
+                            Production Wastage : ${wastage}kg`;
+
+                            $('#answer').html(output);
+
+                            //Hide HTML form
+                            $('form').hide(50);
+                            $('#btn-add').show();
+
+            });
+        });
+    </script>
+
+</body>
+</html>

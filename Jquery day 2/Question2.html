@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    
+    <form>
+        <div>
+            <label>Student Name :</label>
+            <input type="text" name="Name" id="student_name">
+        </div>
+
+        <div>
+            <label>CW Marks :</label>
+            <input type="text" name="CW_Marks" id="cw_marks">
+        </div>
+
+        <div>
+            <label>Exam Marks :</label>
+            <input type="text" name="Exam_Marks" id="exam_marks">
+        </div>
+
+        <div>
+            <button type="button" id="button">Calculate Marks</button>
+            <button type="reset" >reset</button>
+        </div>
+
+        <div>
+            <label>Final Marks :</label>
+            <input type="text" name="Final_Marks" id="final_marks">
+        </div>
+
+
+    </form>
+
+    <div id="result">
+
+        <h3 id="answer" style="color: red;"></h3>
+
+    </div>
+
+    <script src="./Jquery/Library/Jquery.js"></script>
+
+    <script>
+        $(function(){
+
+            $('#button').on('click',function(){
+
+              //Read Inputs
+
+            let name=$('#student_name').val();
+            let CW_Marks=$('#cw_marks').val()*1;
+            let Exam_Marks=$('#exam_marks').val()*1;
+            
+           
+             //calculations
+
+            let final_marks=(CW_Marks*0.4)+(Exam_Marks*0.6);
+
+            //Display theAnswer
+
+            let output=`Final Marks: ${final_marks}<br>`;
+
+            $('#final_marks').val(final_marks);
+            
+             let color="red";
+             if(final_marks>=70){color="green";}
+             else if(final_marks >=50){color="orange";}
+             else{color="red";}
+
+             $('#final_marks').css('color',color).css('border-color',color);
+
+            });
+            });
+            
+    
+    </script>
+    
+</body>
+</html>

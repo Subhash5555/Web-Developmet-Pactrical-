@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <link rel="stylesheet" href="./Library/bootstrap.min.css">
+    
+     <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header text-center bg-dark text-light">
+                        <h4>User Registration</h4>
+                        </div>
+
+                        <div class="card-body">
+                            <form>
+                                <div class="form-group mg-2">
+                                    <label for="username" class="form-label">UserName:</label>
+                                    <input type="text" class="form-control" name="username" id="username">
+                                </div>
+
+
+                                <div class="form-group mb-2">
+                                    <label for="country" class="form-label">Country:</label>
+                                    <select name="country" id="country" class="form-select">
+                                        <option value="">Select Your Country</option>
+                                        <option value="LK">Sri Lanka</option>
+                                        <option value="IN">India</option>
+                                   </select>
+                                </div>  
+                                
+                                <div class="form-group mb-2">
+                                    <label for="address" class="form-label">Address:</label>
+                                    <textarea name="address" id="address" class="form-control"></textarea> 
+                                </div>
+
+
+                                <div class="form-group mb-2">
+                                    <label class="form-label">Interest:</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox " name="Interest[]" id=""laptops>
+                                        <lable class="form-check-lable" for="laptops"></lable> 
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="Interest[]" id="PC">
+                                        <label class="form-check-lable" for="PC">PC</label>
+                                    </div>
+                                </div>
+
+
+                                <button type="button" class="btn btn-success">SUBMIT</button>
+                            </form>
+                        </div>
+
+                </div>
+            </div>
+        </div>
+     </div>
+
+
+
+    <link rel="stylesheet" href="./Library/bootstrap.min.js">
+</body>
+</html>
